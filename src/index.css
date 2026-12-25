@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@theme {
+  --color-brio: #b01236;
+  --color-cream: #eee9dd;
+  --color-sun: #ffb81c;
+  --color-lagoon: #2fa797;
+  --color-wine: #5e0f20;
+  --color-ink: #2a0a10;
+  --font-wide: 'Archivo', system-ui, sans-serif;
+  --font-script: 'Kaushan Script', cursive;
+}
+html { overflow-x: clip; background: #b01236; }
+body { margin: 0; font-family: 'Archivo', system-ui, sans-serif; color: #2a0a10; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.wide { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; letter-spacing: -0.015em; }
+.cond { font-family: 'Archivo', sans-serif; font-stretch: 62%; font-weight: 800; text-transform: uppercase; line-height: 0.9; letter-spacing: 0.005em; }
+.script { font-family: 'Kaushan Script', cursive; font-weight: 400; }
+.chunk { text-shadow: 0 0.032em 0 #d2c9b0, 0 0.064em 0 #bcb297, 0 0.1em 0.06em rgba(70, 0, 14, 0.38); }
+@keyframes marq { to { transform: translateX(-50%); } }
+@keyframes marqR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes wave { 0%, 100% { transform: translateY(0.07em) rotate(-2deg); } 50% { transform: translateY(-0.07em) rotate(2deg); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-2.2%) rotate(1.5deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.marq { animation: marq var(--d, 30s) linear infinite; }
+.marqR { animation: marqR var(--d, 30s) linear infinite; }
+.spin-slow { animation: spin 22s linear infinite; }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+.wave > span { display: inline-block; animation: wave 2.4s ease-in-out infinite; }
+.scallop { position: absolute; left: 0; right: 0; height: 22px; z-index: 5; pointer-events: none; background: radial-gradient(circle at 50% 0, var(--c) 0 20px, transparent 21px) 0 0 / 44px 22px repeat-x; }
+.scallop.dn { bottom: -21px; }
+.noscroll { overflow: hidden; }
+@media (pointer: fine) { body, a, button, input, select, textarea, label { cursor: none; } }
+::selection { background: #ffb81c; color: #2a0a10; }
+input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid #ffb81c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .marq, .marqR, .spin-slow, .floaty, .wave > span { animation: none !important; }
+}
